@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.4.1.1-backpatch-00003
+release: 1.4.1.1-backpatch-00004
 baseline: v1.4.1+backpatch.baseline
 fixes:
   - cve: CVE-2022-40149
@@ -26,12 +26,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.codehaus.jettison:jettison
-    note: New in this release; ported onto 1.4.1; fixed at 1.4.1.1-backpatch-00003 (backpatch-jettison@52a3dd0..ecf82d7).
+    note: Carried from 1.4.1.1-backpatch-00003; ported onto 1.4.1; fixed at 1.4.1.1-backpatch-00003 (backpatch-jettison@52a3dd0..ecf82d7).
+  - cve: CVE-2022-45693
+    upstream_fix_url: https://github.com/jettison-json/jettison/commit/19ae19ff57d00dbfa6f6c3af4fc4cb14fb5ca2df
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2022-45693
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jettison/commit/0f05333
+    basis: adapted
+    artifacts:
+      - org.codehaus.jettison:jettison
+    note: New in this release; ported onto 1.4.1; fixed at 1.4.1.1-backpatch-00004 (backpatch-jettison@0f05333).
 tests:
-  commit: ecf82d79d435fdfdeaf294d421b2f3abf1ff3f6e
+  commit: 0f053335f10805bbd73f515abea94b6dddeabcf1
   command: mvn -B -T1  -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: jettison-1.4.1.1-backpatch-00003-tests.zip
-  report_sha256: d19ee93bb85bc6b487bba900e87de8bd1b9e9bb5b5b6e3773cc993bfc7d2d543
+  report: jettison-1.4.1.1-backpatch-00004-tests.zip
+  report_sha256: ecbc79f9ff02883900869ed4015ca0f59acb1946d0d2245f271d5b40aac9a4ec
   result: pass
-  note: 132 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382 (Central's jettison-1.4.1.jar has Java 8 class files and a bnd manifest with no Build-Jdk), Maven.
+  note: 134 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382 (Central's jettison-1.4.1.jar has Java 8 class files and a bnd manifest with no Build-Jdk), Maven.
