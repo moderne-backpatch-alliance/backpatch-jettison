@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.4.1.1-backpatch-00004
+release: 1.4.1.1-backpatch-00005
 baseline: v1.4.1+backpatch.baseline
 fixes:
   - cve: CVE-2022-40149
@@ -34,12 +34,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.codehaus.jettison:jettison
-    note: New in this release; ported onto 1.4.1; fixed at 1.4.1.1-backpatch-00004 (backpatch-jettison@0f05333).
+    note: Carried from 1.4.1.1-backpatch-00004; ported onto 1.4.1; fixed at 1.4.1.1-backpatch-00004 (backpatch-jettison@0f05333).
+  - cve: CVE-2023-1436
+    upstream_fix_url: https://github.com/jettison-json/jettison/commit/c20a8be23f698d7d89b7ccf8d328971cf4709b9f
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-1436
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jettison/commit/846961e
+    basis: adapted
+    artifacts:
+      - org.codehaus.jettison:jettison
+    note: New in this release; ported onto 1.4.1; fixed at 1.4.1.1-backpatch-00005 (backpatch-jettison@846961e).
 tests:
-  commit: 0f053335f10805bbd73f515abea94b6dddeabcf1
+  commit: 846961e580fb20c10e679049f79da061af3d2e63
   command: mvn -B -T1  -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: jettison-1.4.1.1-backpatch-00004-tests.zip
-  report_sha256: ecbc79f9ff02883900869ed4015ca0f59acb1946d0d2245f271d5b40aac9a4ec
+  report: jettison-1.4.1.1-backpatch-00005-tests.zip
+  report_sha256: f08d5f14250c1e7120b569fb129afc7a85bd3ccbcd331c12651a67b4f4fe934c
   result: pass
-  note: 134 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382 (Central's jettison-1.4.1.jar has Java 8 class files and a bnd manifest with no Build-Jdk), Maven.
+  note: 135 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382 (Central's jettison-1.4.1.jar has Java 8 class files and a bnd manifest with no Build-Jdk), Maven.
